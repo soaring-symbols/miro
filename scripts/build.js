@@ -1,7 +1,8 @@
 // Builds the app into dist/, the folder that is hosted: the headless page
-// (index.html, src/app.ts bundled into index.js) and the panel (panel.html,
-// src/ui.ts bundled into panel.js). With --serve it rebuilds on change and
-// serves dist/ at http://localhost:3100, the app URL of a development app.
+// (index.html, src/app.ts bundled into index.js), the panel (panel.html,
+// src/ui.ts bundled into panel.js) and the response headers (_headers).
+// With --serve it rebuilds on change and serves dist/ at
+// http://localhost:3100, the app URL of a development app.
 import { copyFile, mkdir, rm } from 'node:fs/promises'
 import * as esbuild from 'esbuild'
 
@@ -15,7 +16,7 @@ const copyPages = {
         build.onEnd(async (result) => {
             if (result.errors.length) return
             await mkdir(OUT, { recursive: true })
-            for (const page of ['index.html', 'panel.html']) {
+            for (const page of ['index.html', 'panel.html', '_headers']) {
                 await copyFile(`src/${page}`, `${OUT}/${page}`)
             }
         })

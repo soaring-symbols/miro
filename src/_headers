@@ -1,0 +1,8 @@
+# Response headers for every file, as Miro's security guidelines require of
+# a Marketplace app. Workers static assets read this file from dist/. No
+# X-Frame-Options: Miro shows the app in a frame on miro.com.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache, no-store

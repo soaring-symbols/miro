@@ -55,6 +55,10 @@ To try the build as the Worker serves it, run `npm run preview`: it builds the a
 
 To set the Worker up again: in the Cloudflare dashboard, choose **Workers & Pages → Create → Import a repository**, pick this repository, and keep the project name from `wrangler.jsonc` (`soaring-symbols-miro`), `npm run build` as the build command and `npx wrangler deploy` as the deploy command. The first deploy adds the custom domain.
 
+## Publishing
+
+How the app is deployed, shared and submitted to the Miro Marketplace is in [`store/PUBLISHING.md`](store/PUBLISHING.md); the fields Miro asks for are in [`store/LISTING.md`](store/LISTING.md).
+
 ## License
 
 The app's code is [MIT](LICENSE). The airline marks are trademarks of their owners; read the package's [Disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md) before using them.
