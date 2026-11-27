@@ -12,6 +12,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "dev": "node scripts/build.js --serve",
+    "preview": "node scripts/build.js && wrangler dev --port 3100",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
@@ -29,6 +30,7 @@
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "wrangler": "^4.168.0"
   }
 }

@@ -7,7 +7,7 @@ Instructions for AI coding agents working on the Soaring Symbols Miro app. Human
 A Miro app (Web SDK v2) whose panel searches the [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols) airlines and alliances and adds their logos, icons and tails to a board as images. It follows the [Webflow app](https://github.com/soaring-symbols/webflow), itself built on the [Figma plugin](https://github.com/soaring-symbols/figma): `src/data.ts`, `src/settings.ts`, the panel and their tests started as copies of the Webflow app's, so a fix to one usually belongs in the others.
 
 - `app-manifest.yaml` — the app's manifest, pasted into **Edit in Manifest** in the app's settings on Miro: `sdkVersion: SDK_V2`, `sdkUri` (`https://miro.soaringsymbols.org/`, the hosted app) and the `boards:read` and `boards:write` scopes. `app-manifest.dev.yaml` is the same for a second app, Soaring Symbols (dev), that loads the development server instead; change both together.
-- `wrangler.jsonc` — the Cloudflare Pages project (`soaring-symbols-miro`), which builds the repository with `npm run build` on every push to `main` and serves `dist/` at `miro.soaringsymbols.org`, a custom domain set in the dashboard. Pushing to `main` deploys the app to every board that has it, so it is the release.
+- `wrangler.jsonc` — the Cloudflare Worker (`soaring-symbols-miro`) that serves `dist/` as static assets at `miro.soaringsymbols.org` (a custom domain, in the file, as for the website). Workers Builds runs `npm run build` and `npx wrangler deploy` on every push to `main`, and `wrangler deploy` replaces the Worker's settings with the file, so settings live there, not in the dashboard. Pushing to `main` deploys the app to every board that has it, so it is the release.
 - `src/index.html` and `src/app.ts` — the headless page Miro loads on every board with the app: clicking the app's icon opens the panel (`openPanel`, `panel.html`).
 - `src/panel.html` — the panel's page and styles. Miro's panel is 368 dp wide and as tall as the board, and the Web SDK doesn't tell an app the board's theme, so the page always has `data-theme="light"`; the dark theme's CSS from the Webflow app stays for when it does.
 - `src/ui.ts` — the panel: the list and search (alliances with marks first, then airlines), the marks of an airline or alliance (a row per mark type, a column per file: color, mono, dark background), the column names as pills, and under them the size and the mono color (a picker, and the primary color in one click), and a footer whose tip changes with the view. Every tile is `miro-draggable`, and a drop adds its mark where it landed. It fetches everything from jsDelivr.
@@ -31,14 +31,15 @@ Color and dark marks are added by their jsDelivr URL of the exact release, which
 
 ## Commands
 
-| Command             | What it does                                                             |
-| :------------------ | :----------------------------------------------------------------------- |
-| `npm run build`     | Build `dist/` (git-ignored), the folder to host.                         |
-| `npm run dev`       | Rebuild on change and serve `dist/` at `http://localhost:3100` for Miro. |
-| `npm run typecheck` | `tsc --noEmit`, with the Web SDK types from `@mirohq/websdk-types`.      |
-| `npm run lint`      | ESLint, then Prettier in check mode.                                     |
-| `npm run format`    | Prettier.                                                                |
-| `npm test`          | `node --test` on `test/**/*.test.ts` (Node 22.18+).                      |
+| Command             | What it does                                                                         |
+| :------------------ | :----------------------------------------------------------------------------------- |
+| `npm run build`     | Build `dist/` (git-ignored), the folder to host.                                     |
+| `npm run dev`       | Rebuild on change and serve `dist/` at `http://localhost:3100` for Miro.             |
+| `npm run preview`   | Build, then serve `dist/` with `wrangler dev` on port 3100, as the Worker serves it. |
+| `npm run typecheck` | `tsc --noEmit`, with the Web SDK types from `@mirohq/websdk-types`.                  |
+| `npm run lint`      | ESLint, then Prettier in check mode.                                                 |
+| `npm run format`    | Prettier.                                                                            |
+| `npm test`          | `node --test` on `test/**/*.test.ts` (Node 22.18+).                                  |
 
 Dependencies are tracked in both `package-lock.json` and `bun.lock`; update both together.
 
@@ -47,6 +48,7 @@ Dependencies are tracked in both `package-lock.json` and `bun.lock`; update both
 - Mono SVGs are drawn in `currentColor`, which an image draws in black, so the panel replaces it with the chosen color (`tintSvg`) before adding it.
 - The Web SDK only works on a board. Opened on its own (`npm run dev`, then `http://localhost:3100/panel.html` in a browser), the panel lists airlines and marks and a click only logs a notice (`inMiro` in `src/board.ts`, which also checks the page is in a frame, since the SDK script loads anywhere). Narrow the window to 368 px, the panel's width.
 - Miro takes a data URL only in base64 (`svgDataUrl`), and SVG titles hold non-ASCII names (Aeroméxico), so it encodes UTF-8 bytes first.
+- The Worker serves `panel.html` with a redirect to `/panel` (Workers assets' default `html_handling`), which the panel follows; `npm run dev` serves the file as it is.
 - Port 3000, the port Miro's own templates use, is often taken by another project; the development server uses 3100, and `app-manifest.dev.yaml` with it.
 - In the panel, a key handler that moves focus to a button must `preventDefault()`, or the same key press clicks that button.
 - The size and mono color row (`#controls`) moves into the detail view's marks while an airline is shown, and leaves the document when the list replaces them; `ui.ts` keeps references to it and its parts, so never look them up by id after the first airline.

@@ -41,15 +41,18 @@ With `npm run dev` running, open `http://localhost:3100/panel.html` in a browser
 | :------------------ | :------------------------------------------------------- |
 | `npm run build`     | Build the app into `dist/` with esbuild, ready to host.  |
 | `npm run dev`       | Rebuild on every change and serve the app on port 3100.  |
+| `npm run preview`   | Build, then serve it on port 3100 as the Worker does.    |
 | `npm run typecheck` | Type-check with TypeScript.                              |
 | `npm run lint`      | ESLint and Prettier.                                     |
 | `npm test`          | Unit tests for the helpers in `src/` (Node test runner). |
 
 ## Deploying
 
-The app is hosted on Cloudflare Pages: every push to `main` builds it with `npm run build` and serves `dist/` at `https://miro.soaringsymbols.org`, so it reaches every board with the app at once. Pull requests get preview builds, which no Miro app loads.
+The app is a Cloudflare Worker that serves `dist/` as static assets, set up in [`wrangler.jsonc`](wrangler.jsonc). Workers Builds runs `npm run build` and `npx wrangler deploy` on every push to `main` and serves the app at `https://miro.soaringsymbols.org`, so it reaches every board with the app at once.
 
-To set the project up again: in the Cloudflare dashboard, choose **Workers & Pages → Create → Pages → Import an existing Git repository**, pick this repository, keep the project name from [`wrangler.jsonc`](wrangler.jsonc) (`soaring-symbols-miro`) with `npm run build` as the build command and `dist` as the output directory, then add `miro.soaringsymbols.org` under the project's **Custom domains**.
+To try the build as the Worker serves it, run `npm run preview`: it builds the app and serves it with `wrangler dev` on port 3100, where the development app finds it.
+
+To set the Worker up again: in the Cloudflare dashboard, choose **Workers & Pages → Create → Import a repository**, pick this repository, and keep the project name from `wrangler.jsonc` (`soaring-symbols-miro`), `npm run build` as the build command and `npx wrangler deploy` as the deploy command. The first deploy adds the custom domain.
 
 ## License
 

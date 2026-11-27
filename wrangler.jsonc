@@ -1,8 +1,14 @@
-// The Cloudflare Pages project, built from this repository on every push
-// with `npm run build`. Its custom domain, miro.soaringsymbols.org, is set in
-// the dashboard: Pages has no setting for it here.
+// The Worker that serves the app: dist/ as static assets, no code of its
+// own. Workers Builds runs `npm run build`, then `npx wrangler deploy`, on
+// every push to main, and `wrangler deploy` replaces the Worker's settings
+// with this file, so keep them here rather than in the dashboard.
 {
     "name": "soaring-symbols-miro",
-    "pages_build_output_dir": "dist",
-    "compatibility_date": "2026-11-27"
+    "compatibility_date": "2026-11-27",
+    "assets": { "directory": "./dist" },
+    // Served on miro.soaringsymbols.org, the app's sdkUri; workers.dev stays
+    // on for previews
+    "routes": [{ "pattern": "miro.soaringsymbols.org", "custom_domain": true }],
+    "workers_dev": true,
+    "preview_urls": true,
 }
