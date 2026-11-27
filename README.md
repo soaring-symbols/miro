@@ -14,9 +14,10 @@ A Miro app to search airlines by name, IATA or ICAO code and add their [Soaring 
 ## Add it to your team
 
 1. In Miro, open **Profile settings → Your apps** and choose **Create new app**. Miro asks for a developer team the first time.
-2. In the app's settings, choose **Edit in Manifest**, paste [`app-manifest.yaml`](app-manifest.yaml) and save.
-3. Choose **Install app and get OAuth token** and pick the team to install it in.
-4. Open a board in that team, find **Soaring Symbols** in the toolbar's apps (**More apps**), and click its icon to open the panel.
+2. In the app's settings, set **App URL** to `https://miro.soaringsymbols.org/` and save, and under **Permissions** tick `boards:read` and `boards:write`. Those are what [`app-manifest.yaml`](app-manifest.yaml) holds, for a settings page that offers **Edit in Manifest** instead.
+3. Under the app's icons, upload [`store/icon-colored.svg`](store/icon-colored.svg) as the colored icon and [`store/icon-outline.svg`](store/icon-outline.svg) as the outline icon; Miro takes only square SVGs.
+4. Choose **Install app and get OAuth token** and pick the team to install it in.
+5. Open a board in that team, find **Soaring Symbols** in the toolbar's apps (**More apps**), and click its icon to open the panel.
 
 To share it with another team, send its **Installation URL**, at the bottom of the app's settings.
 
@@ -29,9 +30,9 @@ npm install
 npm run dev
 ```
 
-`npm run dev` rebuilds on change and serves the app at `http://localhost:3100`. To open it on a board, create a second app as under [Add it to your team](#add-it-to-your-team), with [`app-manifest.dev.yaml`](app-manifest.dev.yaml) as its manifest: it shows up as **Soaring Symbols (dev)**.
+`npm run dev` rebuilds on change and serves the app at `http://localhost:3100`. To open it on a board, create a second app as under [Add it to your team](#add-it-to-your-team), named **Soaring Symbols (dev)** and with `http://localhost:3100/` as its **App URL** (or [`app-manifest.dev.yaml`](app-manifest.dev.yaml) as its manifest).
 
-Miro loads the app from your computer while `npm run dev` runs; Safari doesn't allow that, so use Chrome or another browser that does.
+Miro loads the app from your computer while `npm run dev` runs; Safari doesn't allow that, so use Chrome or another browser that does. Chrome lets a public site such as miro.com reach `localhost` only with permission: when the board asks, allow **Local network access** and **Apps on device**, or turn both on later in the site settings for miro.com (the icon left of the address). Without them the app's icon shows but the panel never opens. The hosted app needs neither.
 
 ### Try the panel without Miro
 
