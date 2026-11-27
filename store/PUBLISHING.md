@@ -30,7 +30,7 @@ curl -sI https://miro.soaringsymbols.org/panel
 ## Share it
 
 1. In the app's settings on Miro, set **App URL** to <https://miro.soaringsymbols.org/> and the icons, as in `LISTING.md`, and install it on your own team to try it.
-2. Copy the **Installation URL** from **Share app**, at the bottom of the settings: anyone with it can install the app on their team. Put it in `README.md` and on the website's ecosystem page.
+2. Copy the **Installation URL** from **Share app**, at the bottom of the settings: anyone with it can install the app on their team. It is in `README.md` ("Install") and on the website's ecosystem page; change both if it ever changes.
 
 ## Submit to the Marketplace
 

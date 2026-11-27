@@ -15,11 +15,11 @@ What to fill in for the app on Miro, in three places: the app's settings (**Prof
 
 The listing takes one to six screenshots or YouTube videos: PNG or GIF, at most 1258×706 and 8 MB each, full bleed with no rounded corners or padding, on no white or light gray background, with at most one or two lines of text covering at most 20% of the image, and without logos, named `screenshot-1.png` onward in the order they appear.
 
-Not made yet. Render them in [soaring-symbols/brand](https://github.com/soaring-symbols/brand), as for the Webflow app, and copy them into `store/`. A board full of airline marks shows what the app is for, but the guideline asks for no logos in screenshots: ask Miro's review whether airline marks, the app's whole subject, count. Planned, in this order:
+Copied from `exports/miro/` in [soaring-symbols/brand](https://github.com/soaring-symbols/brand), which renders them; change them there first. They show airline marks, the app's whole subject, although the guideline asks for no logos: ask Miro's review whether that is fine. In this order:
 
-1. `store/screenshot-1.png`: the panel beside a board with a route map and airline marks dropped onto it.
-2. `store/screenshot-2.png`: the panel listing the alliances and airlines, with the search field.
-3. `store/screenshot-3.png`: an airline's logo, stacked logo and icon in color, mono and dark-background versions.
+1. `store/screenshot-1.png`: The Soaring Symbols panel beside a frame of airline logos on a board, with the Vietnam Airlines logo just dropped there and selected.
+2. `store/screenshot-2.png`: The panel listing the airline alliances and airlines, with a search field for names and codes.
+3. `store/screenshot-3.png`: Vietnam Airlines' logo, stacked logo and icon in color, in monochrome painted in the airline's gold, and for dark backgrounds.
 
 ## Description
 

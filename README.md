@@ -3,7 +3,7 @@
 A Miro app to search airlines by name, IATA or ICAO code and add their [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols) logos, icons and tails to your boards, along with the marks of airline alliances.
 
 > [!NOTE]
-> The app isn't on the Miro Marketplace, which takes apps only once they have users in many organizations. It is hosted at `miro.soaringsymbols.org`; add it to your team as described under [Add it to your team](#add-it-to-your-team).
+> The app isn't on the Miro Marketplace yet, which takes apps only once they have users in many organizations. [Install it from its link](#install) instead.
 
 - Search 180+ airlines by name, other names they go by (SWISS), IATA or ICAO code, callsign or slug, and alliances (oneworld, SkyTeam, Star Alliance) by name. Cargo airlines are marked "Cargo", and searching "cargo" lists them.
 - Click a mark to add it to the middle of your view, or drag it onto the board where you want it.
@@ -11,15 +11,12 @@ A Miro app to search airlines by name, IATA or ICAO code and add their [Soaring 
 - Each mark type gets a row with its color, mono and dark-background versions in columns; the dark one is shown on a dark preview.
 - Airlines that changed their logo also list their earlier marks, under the years each was used.
 
-## Add it to your team
+## Install
 
-1. In Miro, open **Profile settings → Your apps** and choose **Create new app**. Miro asks for a developer team the first time.
-2. In the app's settings, set **App URL** to `https://miro.soaringsymbols.org/` and save, and under **Permissions** tick `boards:read` and `boards:write`. Those are what [`app-manifest.yaml`](app-manifest.yaml) holds, for a settings page that offers **Edit in Manifest** instead.
-3. Under the app's icons, upload [`store/icon-colored.svg`](store/icon-colored.svg) as the colored icon and [`store/icon-outline.svg`](store/icon-outline.svg) as the outline icon; Miro takes only square SVGs.
-4. Choose **Install app and get OAuth token** and pick the team to install it in.
-5. Open a board in that team, find **Soaring Symbols** in the toolbar's apps (**More apps**), and click its icon to open the panel.
+1. Open the [installation link](https://miro.com/app-install/?response_type=code&client_id=3458764691750850052&redirect_uri=%2Fapp-install%2Fconfirm%2F), sign in to Miro if asked, pick the team to add the app to and allow it.
+2. Open a board in that team, find **Soaring Symbols** among the apps in the board's toolbar (**More apps**, or the `+` at its end), and click its icon to open the panel.
 
-To share it with another team, send its **Installation URL**, at the bottom of the app's settings.
+Pin it from there to keep it in the toolbar.
 
 ## Development
 
@@ -30,9 +27,19 @@ npm install
 npm run dev
 ```
 
-`npm run dev` rebuilds on change and serves the app at `http://localhost:3100`. To open it on a board, create a second app as under [Add it to your team](#add-it-to-your-team), named **Soaring Symbols (dev)** and with `http://localhost:3100/` as its **App URL** (or [`app-manifest.dev.yaml`](app-manifest.dev.yaml) as its manifest).
+`npm run dev` rebuilds on change and serves the app at `http://localhost:3100`. To open it on a board, create an app as under [Create an app on Miro](#create-an-app-on-miro), named **Soaring Symbols (dev)** and with `http://localhost:3100/` as its **App URL** (or [`app-manifest.dev.yaml`](app-manifest.dev.yaml) as its manifest).
 
 Miro loads the app from your computer while `npm run dev` runs; Safari doesn't allow that, so use Chrome or another browser that does. Chrome lets a public site such as miro.com reach `localhost` only with permission: when the board asks, allow **Local network access** and **Apps on device**, or turn both on later in the site settings for miro.com (the icon left of the address). Without them the app's icon shows but the panel never opens. The hosted app needs neither.
+
+### Create an app on Miro
+
+1. In Miro, open **Profile settings → Your apps** and choose **Create new app**. Miro asks for a developer team the first time.
+2. In the app's settings, set **App URL** to `https://miro.soaringsymbols.org/` and save, and under **Permissions** tick `boards:read` and `boards:write`. Those are what [`app-manifest.yaml`](app-manifest.yaml) holds, for a settings page that offers **Edit in Manifest** instead.
+3. Under the app's icons, upload [`store/icon-colored.svg`](store/icon-colored.svg) as the colored icon and [`store/icon-outline.svg`](store/icon-outline.svg) as the outline icon; Miro takes only square SVGs.
+4. Choose **Install app and get OAuth token** and pick the team to install it in.
+5. Open a board in that team, find **Soaring Symbols** in the toolbar's apps (**More apps**), and click its icon to open the panel.
+
+Its **Installation URL**, at the bottom of the app's settings, installs it on another team.
 
 ### Try the panel without Miro
 
