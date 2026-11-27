@@ -1,0 +1,8 @@
+// The Cloudflare Pages project, built from this repository on every push
+// with `npm run build`. Its custom domain, miro.soaringsymbols.org, is set in
+// the dashboard: Pages has no setting for it here.
+{
+    "name": "soaring-symbols-miro",
+    "pages_build_output_dir": "dist",
+    "compatibility_date": "2026-11-27"
+}

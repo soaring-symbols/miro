@@ -1,0 +1,9 @@
+# The app's manifest, pasted into "Edit in Manifest" in the app's settings
+# on Miro. sdkUri is the hosted app on Cloudflare Pages; the development app
+# uses app-manifest.dev.yaml.
+appName: Soaring Symbols
+sdkVersion: SDK_V2
+sdkUri: https://miro.soaringsymbols.org/
+scopes:
+  - boards:read
+  - boards:write

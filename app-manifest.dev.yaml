@@ -1,0 +1,9 @@
+# The development app's manifest: a second app in Miro that loads the
+# development server (npm run dev) instead of the hosted app, so changes can
+# be tried on a board before they are deployed.
+appName: Soaring Symbols (dev)
+sdkVersion: SDK_V2
+sdkUri: http://localhost:3100/
+scopes:
+  - boards:read
+  - boards:write

@@ -1,0 +1,56 @@
+# Soaring Symbols for Miro
+
+A Miro app to search airlines by name, IATA or ICAO code and add their [Soaring Symbols](https://github.com/soaring-symbols/soaring-symbols) logos, icons and tails to your boards, along with the marks of airline alliances.
+
+> [!NOTE]
+> The app isn't on the Miro Marketplace, which takes apps only once they have users in many organizations. It is hosted at `miro.soaringsymbols.org`; add it to your team as described under [Add it to your team](#add-it-to-your-team).
+
+- Search 180+ airlines by name, other names they go by (SWISS), IATA or ICAO code, callsign or slug, and alliances (oneworld, SkyTeam, Star Alliance) by name. Cargo airlines are marked "Cargo", and searching "cargo" lists them.
+- Click a mark to add it to the middle of your view, or drag it onto the board where you want it.
+- Marks are added as images titled after the airline (e.g. "Vietnam Airlines logo"), at the width you pick, and the color of monochrome marks is yours to pick too, or the airline's primary color. Both are remembered.
+- Each mark type gets a row with its color, mono and dark-background versions in columns; the dark one is shown on a dark preview.
+- Airlines that changed their logo also list their earlier marks, under the years each was used.
+
+## Add it to your team
+
+1. In Miro, open **Profile settings → Your apps** and choose **Create new app**. Miro asks for a developer team the first time.
+2. In the app's settings, choose **Edit in Manifest**, paste [`app-manifest.yaml`](app-manifest.yaml) and save.
+3. Choose **Install app and get OAuth token** and pick the team to install it in.
+4. Open a board in that team, find **Soaring Symbols** in the toolbar's apps (**More apps**), and click its icon to open the panel.
+
+To share it with another team, send its **Installation URL**, at the bottom of the app's settings.
+
+## Development
+
+Node 22.18 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+`npm run dev` rebuilds on change and serves the app at `http://localhost:3100`. To open it on a board, create a second app as under [Add it to your team](#add-it-to-your-team), with [`app-manifest.dev.yaml`](app-manifest.dev.yaml) as its manifest: it shows up as **Soaring Symbols (dev)**.
+
+Miro loads the app from your computer while `npm run dev` runs; Safari doesn't allow that, so use Chrome or another browser that does.
+
+### Try the panel without Miro
+
+With `npm run dev` running, open `http://localhost:3100/panel.html` in a browser and narrow the window to 368 px, the panel's width. The panel lists airlines and shows their marks as it does in Miro; clicking a mark only logs a notice, since adding needs a board.
+
+| Command             | What it does                                             |
+| :------------------ | :------------------------------------------------------- |
+| `npm run build`     | Build the app into `dist/` with esbuild, ready to host.  |
+| `npm run dev`       | Rebuild on every change and serve the app on port 3100.  |
+| `npm run typecheck` | Type-check with TypeScript.                              |
+| `npm run lint`      | ESLint and Prettier.                                     |
+| `npm test`          | Unit tests for the helpers in `src/` (Node test runner). |
+
+## Deploying
+
+The app is hosted on Cloudflare Pages: every push to `main` builds it with `npm run build` and serves `dist/` at `https://miro.soaringsymbols.org`, so it reaches every board with the app at once. Pull requests get preview builds, which no Miro app loads.
+
+To set the project up again: in the Cloudflare dashboard, choose **Workers & Pages → Create → Pages → Import an existing Git repository**, pick this repository, keep the project name from [`wrangler.jsonc`](wrangler.jsonc) (`soaring-symbols-miro`) with `npm run build` as the build command and `dist` as the output directory, then add `miro.soaringsymbols.org` under the project's **Custom domains**.
+
+## License
+
+The app's code is [MIT](LICENSE). The airline marks are trademarks of their owners; read the package's [Disclaimer](https://github.com/soaring-symbols/soaring-symbols/blob/main/DISCLAIMER.md) before using them.
