@@ -43,5 +43,5 @@ Miro takes a submission only from a Miro Partner whose app has more than 50 mont
 
 ## After publishing
 
-- If the update brings a change users notice, add a line for it under `### Ecosystem` in the release notes of the soaring-symbols release that shipped the feature (`docs/RELEASING.md` in the library repo says how).
+- If the update brings a change users notice, add a `## <date>` section for it to `content/changelog/miro.md` in soaring-symbols/website, dated the day users could have it (`content/changelog/README.md` there says how).
 - Keep `LISTING.md` in step with what is live.
