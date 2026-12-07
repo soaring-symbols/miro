@@ -45,14 +45,14 @@ Its **Installation URL**, at the bottom of the app's settings, installs it on an
 
 With `npm run dev` running, open `http://localhost:3100/panel.html` in a browser and narrow the window to 368 px, the panel's width. The panel lists airlines and shows their marks as it does in Miro; clicking a mark only logs a notice, since adding needs a board.
 
-| Command             | What it does                                             |
-| :------------------ | :------------------------------------------------------- |
-| `npm run build`     | Build the app into `dist/` with esbuild, ready to host.  |
-| `npm run dev`       | Rebuild on every change and serve the app on port 3100.  |
-| `npm run preview`   | Build, then serve it on port 3100 as the Worker does.    |
-| `npm run typecheck` | Type-check with TypeScript.                              |
-| `npm run lint`      | ESLint and Prettier.                                     |
-| `npm test`          | Unit tests for the helpers in `src/` (Node test runner). |
+| Command | What it does |
+| :--- | :--- |
+| `npm run build` | Build the app into `dist/` with esbuild, ready to host. |
+| `npm run dev` | Rebuild on every change and serve the app on port 3100. |
+| `npm run preview` | Build, then serve it on port 3100 as the Worker does. |
+| `npm run typecheck` | Type-check with TypeScript. |
+| `npm run lint` | ESLint and Prettier. |
+| `npm test` | Unit tests for the helpers in `src/` (Node test runner). |
 
 ## Deploying
 
