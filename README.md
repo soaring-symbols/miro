@@ -5,7 +5,7 @@ A Miro app to search airlines by name, IATA or ICAO code and add their [Soaring 
 > [!NOTE]
 > The app isn't on the Miro Marketplace yet, which takes apps only once they have users in many organizations. [Install it from its link](#install) instead.
 
-- Search 180+ airlines by name, other names they go by (SWISS), IATA or ICAO code, callsign or slug, and alliances (oneworld, SkyTeam, Star Alliance) by name. Cargo airlines are marked "Cargo", and searching "cargo" lists them. Searching a country, a hub ("HAN"), an alliance, "low-cost" or "flag carrier" lists its airlines, and former names and codes work too.
+- Search airlines by name, other names they go by (SWISS), IATA or ICAO code, callsign or slug, and alliances (oneworld, SkyTeam, Star Alliance) by name. Cargo airlines are marked "Cargo", and searching "cargo" lists them. Searching a country, a hub ("HAN"), an alliance, "low-cost" or "flag carrier" lists its airlines, and former names and codes work too.
 - Click a mark to add it to the middle of your view, or drag it onto the board where you want it.
 - Marks are added as images titled after the airline (e.g. "Vietnam Airlines logo"), at the width you pick, and the color of monochrome marks is yours to pick too, or the airline's primary color. Both are remembered.
 - Each mark type gets a row with its color, mono and dark-background versions in columns; the dark one is shown on a dark preview.

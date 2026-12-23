@@ -26,7 +26,7 @@ Copied from `exports/miro/` in [soaring-symbols/brand](https://github.com/soarin
 Under 450 characters, with the key features and how to set it up.
 
 ```text
-Add airline logos, icons and tail designs to your boards. Search 180+ airlines by name or IATA/ICAO code, and the oneworld, SkyTeam and Star Alliance marks, then click a mark or drag it onto the board.
+Add airline logos, icons and tail designs to your boards. Search hundreds of airlines by name or IATA/ICAO code, and the oneworld, SkyTeam and Star Alliance marks, then click a mark or drag it onto the board.
 
 - Color, monochrome in any color, and dark-background versions
 - Earlier logos of rebranded airlines
