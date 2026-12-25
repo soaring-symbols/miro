@@ -51,7 +51,7 @@ With `npm run dev` running, open `http://localhost:3100/panel.html` in a browser
 | `npm run dev` | Rebuild on every change and serve the app on port 3100. |
 | `npm run preview` | Build, then serve it on port 3100 as the Worker does. |
 | `npm run typecheck` | Type-check with TypeScript. |
-| `npm run lint` | ESLint and Prettier. |
+| `npm run lint` | ESLint and oxfmt. |
 | `npm test` | Unit tests for the helpers in `src/` (Node test runner). |
 
 ## Deploying

@@ -10,5 +10,5 @@
     // on for previews
     "routes": [{ "pattern": "miro.soaringsymbols.org", "custom_domain": true }],
     "workers_dev": true,
-    "preview_urls": true,
+    "preview_urls": true
 }

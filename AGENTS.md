@@ -39,8 +39,8 @@ Color and dark marks are added by their jsDelivr URL of the exact release, which
 | `npm run dev` | Rebuild on change and serve `dist/` at `http://localhost:3100` for Miro. |
 | `npm run preview` | Build, then serve `dist/` with `wrangler dev` on port 3100, as the Worker serves it. |
 | `npm run typecheck` | `tsc --noEmit`, with the Web SDK types from `@mirohq/websdk-types`. |
-| `npm run lint` | ESLint, then Prettier in check mode. |
-| `npm run format` | Prettier. |
+| `npm run lint` | ESLint, then oxfmt in check mode. |
+| `npm run format` | oxfmt. |
 | `npm test` | `node --test` on `test/**/*.test.ts` (Node 22.18+). |
 
 Dependencies are tracked in both `package-lock.json` and `bun.lock`; update both together.
@@ -57,5 +57,5 @@ Dependencies are tracked in both `package-lock.json` and `bun.lock`; update both
 
 ## Conventions
 
-- Prettier (4 spaces, single quotes, no semicolons, trailing commas, width 80) and ESLint with `typescript-eslint`, including a blank line before `return`, as in the library repo. Markdown is left to markdownlint: `*.md` is in `.prettierignore`, since Prettier pads tables to line up their columns and has no option to stop it, so tables stay compact (`| a | b |`).
+- oxfmt (`.oxfmtrc.json`: 4 spaces, single quotes, no semicolons, trailing commas except in `.jsonc`, width 80) and ESLint with `typescript-eslint`, including a blank line before `return`, as in the library repo. Markdown is left to markdownlint: `*.md` is in its `ignorePatterns`, since oxfmt pads tables to line up their columns and has no option to stop it, so tables stay compact (`| a | b |`).
 - Commits follow Conventional Commits, e.g. `feat: add marks where they are dropped`.
