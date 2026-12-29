@@ -21,11 +21,11 @@ A Miro app (Web SDK v2) whose panel searches the [Soaring Symbols](https://githu
 
 ### Where the data comes from
 
-As in the Figma plugin and the Webflow app: `airlines.json`, `alliances.json` and the SVGs come from the published `soaring-symbols` npm package through jsDelivr, pinned to one release line (`DATA_LINE`, `"0.<minor>"`, in `src/data.ts`), read from the exact release the line points at (`RESOLVE_URL`, `setDataVersion`), with the lists bundled from the `soaring-symbols` dependency as the fallback.
+As in the Figma plugin and the Webflow app: `airlines.json`, `alliances.json` and the SVGs come from the published `soaring-symbols` npm package through jsDelivr, pinned to one release line (`DATA_LINE`, `"1.<minor>"`, in `src/data.ts`), read from the exact release the line points at (`RESOLVE_URL`, `setDataVersion`), with the lists bundled from the `soaring-symbols` dependency as the fallback.
 
-The app's own versions follow the package release they were built against (`version` in `package.json`, e.g. `0.6.1`).
+The app's own versions follow the package release they were built against (`version` in `package.json`, e.g. `1.0.0`).
 
-When the library releases a new minor line, update the app in one change: set `DATA_LINE`, move the `soaring-symbols` dependency to the line (`npm install soaring-symbols@^0.<minor>.0`, plus `bun install`), adapt the code, and push it to `main`, which deploys it.
+When the library releases a new line (a minor or major release), update the app in one change: set `DATA_LINE`, move the `soaring-symbols` dependency to the line (`npm install soaring-symbols@^<major>.<minor>.0`), adapt the code, and push it to `main`, which deploys it.
 
 ### Marks on the board
 
@@ -43,7 +43,7 @@ Color and dark marks are added by their jsDelivr URL of the exact release, which
 | `npm run format` | oxfmt. |
 | `npm test` | `node --test` on `test/**/*.test.ts` (Node 22.18+). |
 
-Dependencies are tracked in both `package-lock.json` and `bun.lock`; update both together.
+Dependencies are tracked in `package-lock.json`; use npm (`bun.lock` is git-ignored).
 
 ## Gotchas
 

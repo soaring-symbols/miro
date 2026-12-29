@@ -15,7 +15,7 @@ Every push to `main` builds and deploys the Worker (Workers Builds), and every b
     ```
 
 2. Try the change on a board with the development app (`npm run dev`, see "Development" in `README.md`): add a mark by clicking and by dragging, in color, mono and dark.
-3. Set `version` in `package.json` to the soaring-symbols release the app is built against (e.g. `0.6.1`).
+3. Set `version` in `package.json` to the soaring-symbols release the app is built against (e.g. `1.0.0`).
 
 After a change Miro has reviewed (the panel's look, what it does, the listing), the policy asks for a new review before it goes live: submit it through the review's ticket first.
 

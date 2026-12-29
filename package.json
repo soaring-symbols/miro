@@ -1,6 +1,6 @@
 {
   "name": "soaring-symbols-miro",
-  "version": "0.6.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Miro app to search airlines and add their Soaring Symbols logos, icons and tails to boards.",
   "license": "MIT",
@@ -19,17 +19,17 @@
     "test": "node --test \"test/**/*.test.ts\""
   },
   "dependencies": {
-    "soaring-symbols": "^0.6.6"
+    "soaring-symbols": "^1.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@mirohq/websdk-types": "^2.17.2",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "oxfmt": "^0.84.0",
-    "typescript-eslint": "^8.74.0",
-    "wrangler": "^4.168.0"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "oxfmt": "^0.85.0",
+    "typescript-eslint": "^8.79.0",
+    "wrangler": "^4.177.0"
   }
 }

@@ -221,3 +221,6 @@ $RECYCLE.BIN/
 
 # Local state of wrangler dev (npm run preview)
 .wrangler/
+
+# npm is the package manager: package-lock.json is the only lockfile
+bun.lock

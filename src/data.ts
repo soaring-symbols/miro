@@ -5,11 +5,11 @@ import type {
     HistoricalMarks,
 } from 'soaring-symbols'
 
-// The npm release line the app reads, served by jsDelivr. Every 0.6.x
-// release (new airlines, fixed SVGs) arrives without an app update; a
-// breaking 0.7.0 never does. Move this and the soaring-symbols dependency to
-// the next line in the same app update.
-export const DATA_LINE = '0.6'
+// The npm release line the app reads, served by jsDelivr. Every 1.0.x
+// release (new airlines, fixed SVGs) arrives without an app update; a minor
+// release, which can remove data, or a major one never does. Move this and
+// the soaring-symbols dependency to the next line in the same app update.
+export const DATA_LINE = '1.0'
 
 // Asks jsDelivr which release the line points at now, e.g. "0.2.4"
 export const RESOLVE_URL = `https://data.jsdelivr.com/v1/packages/npm/soaring-symbols/resolved?specifier=${DATA_LINE}`
